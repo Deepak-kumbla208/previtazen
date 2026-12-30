@@ -116,6 +116,7 @@ const form = document.getElementById('bookingForm');
 if (form) {
   const errorEl = document.getElementById('formError');
   const consentField = document.getElementById('consentField');
+  const privacyField = document.getElementById('privacyField');
   const guardianField = document.getElementById('guardianField');
   const guardianInput = guardianField.querySelector('input');
   const ageInput = form.elements.age;
@@ -165,16 +166,19 @@ if (form) {
     });
 
     const consent = form.elements.consent;
+    const privacy = form.elements.privacy;
     consentField.classList.toggle('is-invalid', !consent.checked);
+    privacyField.classList.toggle('is-invalid', !privacy.checked);
     if (!consent.checked && !firstInvalid) {
       firstInvalid = consent;
       setKeyTerms(true);
     }
+    if (!privacy.checked && !firstInvalid) firstInvalid = privacy;
 
     if (firstInvalid) {
       errorEl.textContent =
-        firstInvalid === consent
-          ? 'Please read and accept the terms to continue.'
+        firstInvalid === consent || firstInvalid === privacy
+          ? 'Please read and accept both agreements to continue.'
           : 'Please fill in all required fields correctly.';
       firstInvalid.focus();
       return;
@@ -192,9 +196,15 @@ if (form) {
     if (d.get('guardian')) lines.push(`*Parent/Guardian:* ${d.get('guardian')}`);
     lines.push(`*Gender:* ${d.get('gender')}`, `*Contact:* ${d.get('phone')}`);
     if (d.get('email')) lines.push(`*Email:* ${d.get('email')}`);
-    lines.push(`*Occupation:* ${d.get('occupation')}`, `*Marital Status:* ${d.get('marital')}`, `*Address:* ${d.get('address')}`);
+    if (d.get('occupation')) lines.push(`*Occupation:* ${d.get('occupation')}`);
+    if (d.get('marital')) lines.push(`*Marital Status:* ${d.get('marital')}`);
+    lines.push(`*Location:* ${d.get('address')}`);
     if (d.get('reference')) lines.push(`*Reference:* ${d.get('reference')}`);
-    lines.push('', `*Terms accepted:* Yes, version ${form.dataset.termsVersion}, on ${today}`);
+    lines.push(
+      '',
+      `*Terms & Health Disclaimer accepted:* Yes, version ${form.dataset.termsVersion}, on ${today}`,
+      `*Privacy Policy and data consent:* Yes, version ${form.dataset.termsVersion}, on ${today}`,
+    );
 
     const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener');

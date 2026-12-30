@@ -774,7 +774,14 @@ a.contact__item:hover { transform: translateY(-5px); box-shadow: var(--shadow); 
 .faq__answer { min-height: 0; overflow: hidden; color: #dfe4d4; font-size: .96rem; }
 .js .faq__answer { visibility: hidden; transition: visibility .4s; }
 .js .faq__item.is-open .faq__answer { visibility: visible; }
-.faq__answer p { margin: 0; padding: 0 28px 26px 64px; }
+.faq__body { padding: 0 28px 26px 64px; line-height: 1.7; }
+.faq__body p { margin: 0 0 .8em; }
+.faq__body ul { margin: 0 0 .9em; padding: 0; list-style: none; }
+.faq__body li { position: relative; padding: 3px 0 3px 20px; }
+.faq__body li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 8px; height: 8px; border-radius: 50% 0; background: #ecd08a; }
+.faq__body > :last-child { margin-bottom: 0; }
+.faq__body a { color: #ecd08a; text-underline-offset: 3px; }
+.faq__body a:hover { color: #fff; }
 
 /* ---------- Legal ---------- */
 .legal-section { padding-top: 90px; }
@@ -830,7 +837,7 @@ mark { padding: .08em .25em; border-radius: 4px; background: #f6e7b8; color: inh
   .hero--compact { min-height: 50svh; padding: 110px 16px 66px; }
   .logo__name small { display: block; }
   .faq__button { gap: 14px; padding: 19px 18px; font-size: 1.22rem; }
-  .faq__answer p { padding: 0 18px 22px 50px; }
+  .faq__body { padding: 0 18px 22px 50px; }
   .legal__item { grid-template-columns: 1fr; gap: 2px; }
   .portrait-wrap .float-card--b { right: -8px; }
   .services__feature-body { padding: 26px 20px; }
@@ -844,3 +851,10 @@ mark { padding: .08em .25em; border-radius: 4px; background: #f6e7b8; color: inh
   .testimonials { flex: 0 0 100%; order: 1; }
   .t-arrow { order: 2; }
 }
+
+/* Booking: refund line stays visible when the key-terms box is closed */
+.key-terms__summary { margin: -4px 18px 14px; font-size: .84rem; line-height: 1.5; color: #47473c; }
+.key-terms__summary a { color: var(--green-deep); font-weight: 600; }
+.consent + .consent { margin-top: -2px; }
+
+.key-terms__summary a { display: inline; margin: 0; }
